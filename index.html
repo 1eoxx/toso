@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>山田塗装工業｜信頼の外壁・屋内塗装</title>
+  <meta name="description" content="埼玉の丁寧な塗装工事。外壁・屋根・内装・防水・リフォーム塗装なら山田塗装工業にお任せください。無料見積り・施工例多数。" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#0b66c2;
+      --accent:#f5a623;
+      --bg:#f7f9fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --maxw:1100px;
+      font-family: "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    header{background:linear-gradient(90deg, rgba(11,102,194,0.95), rgba(6,86,170,0.95));color:white;padding:18px 12px;position:sticky;top:0;z-index:30}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:8px;background:white;display:flex;align-items:center;justify-content:center;color:var(--brand);font-weight:900}
+    nav{margin-left:auto}
+    .navlinks{display:flex;gap:18px;align-items:center}
+    .navlinks a{color:white;font-weight:600}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;padding:48px 0;align-items:center}
+    .hero-inner{display:flex;flex-direction:column;gap:18px}
+    .kicker{display:inline-block;background:rgba(255,255,255,0.12);padding:6px 10px;border-radius:999px;font-weight:700}
+    h1{font-size:28px;margin:0;line-height:1.15}
+    p.lead{margin:0;color:rgba(255,255,255,0.95)}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:8px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+    .btn.secondary{background:transparent;border:2px solid rgba(255,255,255,0.18);color:white}
+    .hero-photo{display:none;border-radius:12px;overflow:hidden}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* sections */
+    section.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-36px;margin-bottom:36px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(12,12,12,0.06)}
+    .card h3{margin:6px 0 10px}
+
+    /* Works gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .thumb{background:#e6eefc;border-radius:10px;overflow:hidden;position:relative;cursor:pointer}
+    .thumb img{width:100%;height:200px;object-fit:cover;display:block}
+    .thumb .meta{padding:10px;font-size:14px;color:var(--muted)}
+
+    /* About & contact */
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    .contact-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(12,12,12,0.06)}
+    label{display:block;font-size:14px;margin-top:10px}
+    input, textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee;margin-top:6px;font-size:14px}
+    button[type="submit"]{margin-top:12px;background:var(--brand);color:white;padding:10px 14px;border-radius:10px;border:0;font-weight:700}
+
+    footer{padding:28px 0;margin-top:40px;color:var(--muted);font-size:14px}
+    .footer-flex{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+
+    /* testimonial */
+    .testi{background:linear-gradient(180deg,#fff,#fbfdff);padding:16px;border-radius:10px;box-shadow:0 8px 24px rgba(12,12,12,0.06)}
+    .stars{color:#ffb400;font-weight:700}
+
+    /* small screens */
+    @media (max-width:900px){
+      .hero{padding:36px 0}
+      .hero-photo{display:none}
+      section.cards{grid-template-columns:repeat(1,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr}
+      nav{display:none}
+      .hero{grid-template-columns:1fr}
+    }
+    @media (min-width:901px){
+      .hero{grid-template-columns:1fr 420px}
+      .hero-photo{display:block}
+    }
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:100;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+    .lightbox.show{visibility:visible;opacity:1}
+    .lightbox img{max-width:92%;max-height:86%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">塗</div>
+        <div>
+          <div style="font-weight:800">山田塗装工業</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.9)">外壁・屋根・内装の塗り替え専門</div>
+        </div>
+      </div>
+      <nav>
+        <div class="navlinks">
+          <a href="#works">施工例</a>
+          <a href="#services">サービス</a>
+          <a href="#about">会社情報</a>
+          <a href="#contact">見積り</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="hero-inner">
+        <span class="kicker">創業15年｜地域密着</span>
+        <h1 id="hero-h">丁寧な下地処理と長持ちする塗装で、家をまもる。</h1>
+        <p class="lead">外壁塗装・屋根塗装・内装塗装・防水工事・マンション大規模改修。無料診断・見積り、アフター保証で安心の施工をお約束します。</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact">無料見積りを依頼する</a>
+          <a class="btn secondary" href="#works">施工例を見る</a>
+        </div>
+        <div style="margin-top:8px;color:rgba(255,255,255,0.9);font-size:14px">対応エリア：埼玉・東京北部・千葉北部（その他地域はご相談ください）</div>
+      </div>
+      <div class="hero-photo" aria-hidden="true">
+        <img src="images/hero-paint.jpg" alt="外壁塗装後の住宅写真（例）">
+      </div>
+    </section>
+
+    <!-- SERVICE CARDS -->
+    <section id="services" aria-label="サービス" style="margin-top:6px;">
+      <div class="cards">
+        <div class="card">
+          <h3>外壁塗装</h3>
+          <p>劣化診断→高圧洗浄→下地補修→下塗り→上塗りまで一貫施工。耐候性の高い塗料を使用。</p>
+          <div style="margin-top:10px;font-weight:700;color:var(--brand)">無料診断・カラーシミュレーション</div>
+        </div>
+        <div class="card">
+          <h3>屋根塗装・葺き替え提案</h3>
+          <p>屋根の素材に合わせた塗料選定。塗装で対応できない場合は葺き替えや重ね葺きもご提案。</p>
+        </div>
+        <div class="card">
+          <h3>内装塗装・防カビ</h3>
+          <p>居室のクロス張替え不要で塗装によるリフレッシュ。抗菌・防カビ塗料も対応可能。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKS / GALLERY -->
+    <section id="works" aria-label="施工例">
+      <h2 style="margin:6px 0 12px">施工例（ギャラリー）</h2>
+      <div class="gallery" role="list">
+        <!-- Thumb 1 -->
+        <div class="thumb" tabindex="0" data-full="images/work1.jpg" role="listitem" aria-label="施工例1">
+          <img src="images/work1-thumb.jpg" alt="戸建て外壁塗装施工例">
+          <div class="meta">戸建て外壁／ラジカル制御塗料／施工日: 2024年7月</div>
+        </div>
+        <!-- Thumb 2 -->
+        <div class="thumb" tabindex="0" data-full="images/work2.jpg" role="listitem" aria-label="施工例2">
+          <img src="images/work2-thumb.jpg" alt="屋根塗装施工例">
+          <div class="meta">屋根塗装（遮熱塗料）／施工日: 2023年11月</div>
+        </div>
+        <!-- Thumb 3 -->
+        <div class="thumb" tabindex="0" data-full="images/work3.jpg" role="listitem" aria-label="施工例3">
+          <img src="images/work3-thumb.jpg" alt="マンション共用部塗装">
+          <div class="meta">マンション共用部（鉄部・階段）／施工日: 2025年3月</div>
+        </div>
+        <!-- Thumb 4 -->
+        <div class="thumb" tabindex="0" data-full="images/work4.jpg" role="listitem" aria-label="施工例4">
+          <img src="images/work4-thumb.jpg" alt="内装塗装施工例">
+          <div class="meta">内装（抗カビ塗料）／施工日: 2024年2月</div>
+        </div>
+        <!-- Thumb 5 -->
+        <div class="thumb" tabindex="0" data-full="images/work5.jpg" role="listitem" aria-label="施工例5">
+          <img src="images/work5-thumb.jpg" alt="外壁補修と塗装">
+          <div class="meta">外壁補修＋塗装／施工日: 2022年10月</div>
+        </div>
+        <!-- Thumb 6 -->
+        <div class="thumb" tabindex="0" data-full="images/work6.jpg" role="listitem" aria-label="施工例6">
+          <img src="images/work6-thumb.jpg" alt="鉄骨部の防錆塗装">
+          <div class="meta">鉄骨・鉄部防錆／施工日: 2021年6月</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + CONTACT -->
+    <section id="about" style="margin-top:28px">
+      <div class="two-col">
+        <div>
+          <h2>山田塗装工業について</h2>
+          <p>代表：山田 太郎 ／ 創業：2010年<br>
+             作業はすべて社内職人が担当。下地処理を最優先に、長持ちする仕上がりを心がけています。工事保険・施工保証あり。</p>
+
+          <h3 style="margin-top:16px">お客様の声</h3>
+          <div style="display:grid;gap:12px;margin-top:8px">
+            <div class="testi">
+              <div style="font-weight:700">Sさん（戸建て）</div>
+              <div class="stars">★★★★★</div>
+              <div style="margin-top:6px;color:var(--muted)">職人さんの下地処理が丁寧で、仕上がりに大満足です。細かいところまで気を配ってくれました。</div>
+            </div>
+            <div class="testi">
+              <div style="font-weight:700">M様（マンション管理組合）</div>
+              <div class="stars">★★★★☆</div>
+              <div style="margin-top:6px;color:var(--muted)">工程の説明がわかりやすく、予定通りに完了しました。</div>
+            </div>
+          </div>
+        </div>
+
+        <aside id="contact" class="contact-card" aria-labelledby="contact-h">
+          <h2 id="contact-h">無料見積り・お問い合わせ</h2>
+          <p style="margin:0 0 8px;color:var(--muted)">まずは簡単入力でOK。お急ぎの方はお電話ください：<strong>080-1234-5678</strong></p>
+          <form id="contactForm" onsubmit="return handleForm(event)">
+            <label for="name">お名前</label>
+            <input id="name" name="name" type="text" required placeholder="例）山田 花子">
+
+            <label for="phone">電話番号</label>
+            <input id="phone" name="phone" type="tel" placeholder="例）080-1234-5678">
+
+            <label for="email">メール</label>
+            <input id="email" name="email" type="email" placeholder="例）info@example.com">
+
+            <label for="service">希望サービス</label>
+            <select id="service" name="service">
+              <option>外壁塗装</option>
+              <option>屋根塗装</option>
+              <option>内装・防カビ</option>
+              <option>マンション改修</option>
+              <option>その他（相談）</option>
+            </select>
+
+            <label for="message">簡単なご要望・現状</label>
+            <textarea id="message" name="message" rows="4" placeholder="塗り替えを検討している建物の種類や気になる点など"></textarea>
+
+            <button type="submit">送信する</button>
+
+            <div style="margin-top:10px;font-size:13px;color:var(--muted)">※ このフォームはサンプルです。実運用はサーバー側での受信処理が必要です。</div>
+          </form>
+
+          <hr style="border:none;border-top:1px solid #eef2f6;margin:14px 0">
+
+          <div style="font-size:13px;color:var(--muted)">
+            <strong>営業時間</strong><br>
+            平日 8:30〜18:00（土日祝は要相談）<br>
+            対応エリア：埼玉県全域、東京北部、千葉北部
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="margin-top:28px">
+      <h3>よくある質問</h3>
+      <div style="display:grid;gap:10px;margin-top:8px">
+        <details>
+          <summary>見積りは有料ですか？</summary>
+          <div style="padding:8px 6px;color:var(--muted)">無料です。現地調査の後、詳細なお見積りを提示します。</div>
+        </details>
+        <details>
+          <summary>施工保証はありますか？</summary>
+          <div style="padding:8px 6px;color:var(--muted)">施工内容に応じて当社保証（最長5年）＋メーカー保証が適用されます。</div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <div style="font-weight:800">山田塗装工業</div>
+        <div style="color:var(--muted)">〒123-4567 埼玉県さいたま市 ××町1-2-3</div>
+        <div style="margin-top:6px">電話：080-1234-5678 ／ Mail: info@example.com</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:700">営業時間</div>
+        <div style="color:var(--muted)">平日 8:30〜18:00</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true" aria-label="拡大画像表示">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    // Lightbox 動作（ギャラリーをクリックで拡大）
+    document.querySelectorAll('.thumb').forEach(el => {
+      el.addEventListener('click', () => openLightbox(el.dataset.full, el.querySelector('img').alt));
+      el.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(el.dataset.full, el.querySelector('img').alt); }});
+    });
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    function openLightbox(src, alt){
+      lbImg.src = src;
+      lbImg.alt = alt || '';
+      lightbox.classList.add('show');
+      lightbox.setAttribute('aria-hidden','false');
+    }
+    lightbox.addEventListener('click', (e) => {
+      if(e.target === lightbox || e.target === lbImg) {
+        closeLightbox();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') closeLightbox();
+    });
+    function closeLightbox(){
+      lightbox.classList.remove('show');
+      lightbox.setAttribute('aria-hidden','true');
+      lbImg.src = '';
+    }
+
+    // フェイク送信（実運用ではサーバー側処理やフォームサービスを導入）
+    function handleForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value || '（無記名）';
+      alert(name + ' 様\nお問い合わせを受け付けました。\n後ほど担当よりご連絡いたします。');
+      // フォーム実送信を行う場合は、ここで fetch() を用いてバックエンドに送る。
+      e.target.reset();
+      return false;
+    }
+
+    // アクセシビリティ：リンク先へスムーズに移動
+    (function(){
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(!prefersReducedMotion){
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{
+          a.addEventListener('click', (e)=>{
+            const id = a.getAttribute('href');
+            if(id.length>1){
+              e.preventDefault();
+              const el = document.querySelector(id);
+              if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+            }
+          });
+        });
+      }
+    })();
+  </script>
+
+  <!-- JSON-LD 構造化データ（検索での表示を助ける） -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"LocalBusiness",
+    "name":"山田塗装工業",
+    "image":"https://example.com/images/hero-paint.jpg",
+    "telephone":"080-1234-5678",
+    "address":{
+      "@type":"PostalAddress",
+      "addressLocality":"さいたま市",
+      "addressRegion":"埼玉県",
+      "postalCode":"123-4567",
+      "streetAddress":"××町1-2-3"
+    },
+    "description":"外壁・屋根・内装塗装の専門工事店。無料見積り・施工保証あり。",
+    "areaServed":["JP-Saitama","JP-Tokyo","JP-Chiba"],
+    "openingHours":"Mo-Fr 08:30-18:00"
+  }
+  </script>
+</body>
+</html>
